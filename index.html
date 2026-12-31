@@ -374,10 +374,10 @@ const play={
    for(let q=0;q<5;q++){sfx.tick(.2+q*.1);b.forEach(e=>e.style.translate=`${rnd(90)-45}px ${rnd(50)-25}px`);await wait(130)}
    for(let i=0;i<b.length;i++){b[i].style.transform=b[i].style.translate="";if(i%3===0)sfx.tick(.6);await wait(Math.min(45,900/b.length))}await wait(350)}
   $("go").disabled=false;$("go").textContent="幫我選一包";say(`選一包，還要抽 ${win.length} 位`);
-  await new Promise(done=>{let open=false;const pick=async i=>{if(open||b[i].classList.contains("open"))return;open=true;const c=hid[i];
+  await new Promise(done=>{let open=false;const pick=async i=>{if(open||got.length>=win.length||b[i].classList.contains("open"))return;open=true;const c=hid[i];
      const same=hid.filter((x,j)=>!x.fun&&!b[j].classList.contains("open")&&[...x.n][0]===[...c.n][0]).length;await peek(c,same);
      put(i,c.fun?["fun"]:["win"]);if(!c.fun)got.push(c.n);open=false;
-     if(got.length===win.length)return done();say(c.fun?`抽到「${c.n}」！照做之後再選一包`:`還要抽 ${win.length-got.length} 位，再選一包`)};
+     if(got.length===win.length){b.forEach(e=>e.disabled=true);return done()}say(c.fun?`抽到「${c.n}」！照做之後再選一包`:`還要抽 ${win.length-got.length} 位，再選一包`)};
    b.forEach((e,i)=>{e.disabled=false;e.onclick=()=>pick(i)});envAuto=()=>{const q=b.map((_,i)=>i).filter(i=>!b[i].classList.contains("open"));if(q.length)pick(q[rnd(q.length)])}});
   envAuto=null;$("go").disabled=true;say("其他包也打開給大家看");await wait(350);b.forEach((e,i)=>{if(!e.classList.contains("open"))put(i,["dim"])});await wait(1500);return got}};
 // 瞇紅包：往上拖，名字從姓開始一點一點露出來
